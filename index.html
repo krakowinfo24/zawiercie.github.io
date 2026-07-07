@@ -1,729 +1,91 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zawiercie – Aktualności z Zawiercie</title>
-    <meta name="description" content="Najnowsze aktualności, wiadomości lokalne i informacje z Zawiercie. Zawiercie – Twój lokalny serwis informacyjny.">
-    <meta name="keywords" content="Zawiercie, wiadomości Zawiercie, aktualności Zawiercie, lokalny serwis informacyjny">
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --primary: #0d3b6e;
-            --primary-light: #1a5276;
-            --accent: #c0392b;
-            --text: #1a1a1a;
-            --text-muted: #6c757d;
-            --bg: #f4f5f7;
-            --white: #ffffff;
-            --border: #dde1e7;
-            --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 16px;
-            line-height: 1.6;
-        }
-
-        a { color: inherit; text-decoration: none; }
-        a:hover { color: var(--accent); }
-        img { max-width: 100%; display: block; }
-
-        /* TOP BAR */
-        .topbar {
-            background: var(--primary);
-            color: rgba(255,255,255,0.75);
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            padding: 6px 0;
-        }
-        .topbar-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .topbar a { color: rgba(255,255,255,0.75); }
-        .topbar a:hover { color: #fff; }
-
-        /* HEADER */
-        header {
-            background: var(--white);
-            border-bottom: 3px solid var(--primary);
-            padding: 18px 0 12px;
-        }
-        .header-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-        .logo {
-            display: flex;
-            flex-direction: column;
-        }
-        .logo-name {
-            font-size: 32px;
-            font-weight: 900;
-            color: var(--primary);
-            letter-spacing: -0.5px;
-            text-transform: uppercase;
-            font-family: Arial, sans-serif;
-            line-height: 1;
-        }
-        .logo-name span { color: var(--accent); }
-        .logo-tagline {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-family: Arial, sans-serif;
-            margin-top: 3px;
-            letter-spacing: 0.5px;
-        }
-        .header-date {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            color: var(--text-muted);
-            text-align: right;
-        }
-
-        /* NAV */
-        nav {
-            background: var(--primary);
-        }
-        .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            gap: 0;
-        }
-        nav a {
-            color: rgba(255,255,255,0.9);
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            padding: 12px 18px;
-            display: block;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-            border-right: 1px solid rgba(255,255,255,0.1);
-            transition: background 0.2s;
-        }
-        nav a:hover, nav a.active {
-            background: var(--accent);
-            color: #fff;
-        }
-
-        /* BREAKING NEWS */
-        .breaking {
-            background: var(--accent);
-            color: #fff;
-            padding: 8px 0;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-        }
-        .breaking-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-        .breaking-label {
-            background: rgba(0,0,0,0.25);
-            padding: 2px 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 11px;
-            white-space: nowrap;
-            letter-spacing: 0.5px;
-        }
-        .breaking-text { overflow: hidden; }
-
-        /* MAIN LAYOUT */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 24px 20px;
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 28px;
-        }
-
-        /* SECTION HEADING */
-        .section-heading {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
-            border-bottom: 2px solid var(--accent);
-            padding-bottom: 6px;
-            margin-bottom: 18px;
-        }
-
-        /* FEATURED ARTICLE */
-        .featured {
-            background: var(--white);
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-            margin-bottom: 24px;
-        }
-        .featured-img {
-            width: 100%;
-            height: 380px;
-            background: linear-gradient(135deg, #1a3a5c 0%, #2e86c1 60%, #1a5276 100%);
-            position: relative;
-            display: flex;
-            align-items: flex-end;
-        }
-        .featured-img-label {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: var(--accent);
-            color: #fff;
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            letter-spacing: 0.5px;
-        }
-        .featured-img-overlay {
-            width: 100%;
-            padding: 28px 28px 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
-        }
-        .featured-body { padding: 22px 28px 26px; }
-        .featured-category {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--accent);
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-        .featured-title {
-            font-size: 26px;
-            font-weight: 900;
-            line-height: 1.25;
-            margin-bottom: 12px;
-            color: var(--text);
-        }
-        .featured-excerpt {
-            font-size: 16px;
-            color: var(--text-muted);
-            line-height: 1.65;
-            margin-bottom: 16px;
-        }
-        .featured-meta {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: var(--text-muted);
-            display: flex;
-            gap: 16px;
-        }
-
-        /* ARTICLE GRID */
-        .articles-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-bottom: 24px;
-        }
-        .article-card {
-            background: var(--white);
-            border-radius: 4px;
-            overflow: hidden;
-            box-shadow: var(--card-shadow);
-            display: flex;
-            flex-direction: column;
-        }
-        .article-card-img {
-            width: 100%;
-            height: 160px;
-            position: relative;
-        }
-        .article-card-img-bg {
-            width: 100%;
-            height: 100%;
-        }
-        .article-card-body { padding: 16px; flex: 1; }
-        .article-card-category {
-            font-family: Arial, sans-serif;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--accent);
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-        .article-card-title {
-            font-size: 16px;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-        .article-card-title:hover { color: var(--accent); }
-        .article-card-meta {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: auto;
-            padding-top: 8px;
-        }
-
-        /* MORE ARTICLES */
-        .more-articles { margin-bottom: 8px; }
-        .more-article-item {
-            background: var(--white);
-            border-radius: 4px;
-            box-shadow: var(--card-shadow);
-            padding: 14px 18px;
-            margin-bottom: 10px;
-            display: flex;
-            gap: 16px;
-            align-items: flex-start;
-        }
-        .more-article-num {
-            font-family: Arial, sans-serif;
-            font-size: 28px;
-            font-weight: 900;
-            color: var(--border);
-            line-height: 1;
-            min-width: 32px;
-        }
-        .more-article-title {
-            font-size: 15px;
-            font-weight: 700;
-            line-height: 1.35;
-            color: var(--text);
-        }
-        .more-article-title:hover { color: var(--accent); }
-        .more-article-meta {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        /* SIDEBAR */
-        .sidebar {}
-        .sidebar-widget {
-            background: var(--white);
-            border-radius: 4px;
-            box-shadow: var(--card-shadow);
-            padding: 20px;
-            margin-bottom: 22px;
-        }
-        .sidebar-widget-title {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--primary);
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 8px;
-            margin-bottom: 16px;
-        }
-        .sidebar-news-item {
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .sidebar-news-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .sidebar-news-title {
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-bottom: 4px;
-        }
-        .sidebar-news-title:hover { color: var(--accent); }
-        .sidebar-news-meta {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-        .sidebar-img {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(135deg, #0d3b6e, #2980b9);
-            border-radius: 4px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            color: rgba(255,255,255,0.6);
-        }
-        .about-text {
-            font-size: 14px;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-        .weather-widget {
-            text-align: center;
-        }
-        .weather-city {
-            font-family: Arial, sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-        .weather-temp {
-            font-size: 48px;
-            font-weight: 900;
-            color: var(--primary);
-            line-height: 1;
-            font-family: Arial, sans-serif;
-        }
-        .weather-desc {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-top: 6px;
-        }
-        .weather-icon { font-size: 36px; margin-bottom: 4px; }
-
-        /* FOOTER */
-        footer {
-            background: var(--primary);
-            color: rgba(255,255,255,0.8);
-            padding: 40px 0 20px;
-            margin-top: 20px;
-        }
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 40px;
-            padding-bottom: 30px;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-            margin-bottom: 20px;
-        }
-        .footer-logo {
-            font-family: Arial, sans-serif;
-            font-size: 22px;
-            font-weight: 900;
-            color: #fff;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-        .footer-logo span { color: var(--accent); }
-        .footer-desc {
-            font-size: 13px;
-            line-height: 1.7;
-            color: rgba(255,255,255,0.65);
-        }
-        .footer-col-title {
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #fff;
-            margin-bottom: 14px;
-        }
-        .footer-links { list-style: none; }
-        .footer-links li {
-            padding: 4px 0;
-            font-size: 13px;
-        }
-        .footer-links a {
-            color: rgba(255,255,255,0.65);
-        }
-        .footer-links a:hover { color: #fff; }
-        .footer-bottom {
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-            color: rgba(255,255,255,0.45);
-            text-align: center;
-        }
-
-        /* COLOR PALETTES FOR ARTICLE IMGS */
-        .img-blue   { background: linear-gradient(135deg, #1a3a5c 0%, #2e86c1 100%); }
-        .img-green  { background: linear-gradient(135deg, #1e6b3e 0%, #27ae60 100%); }
-        .img-purple { background: linear-gradient(135deg, #4a235a 0%, #8e44ad 100%); }
-        .img-orange { background: linear-gradient(135deg, #784212 0%, #e67e22 100%); }
-        .img-teal   { background: linear-gradient(135deg, #0e5460 0%, #1abc9c 100%); }
-        .img-red    { background: linear-gradient(135deg, #6e0d0d 0%, #c0392b 100%); }
-
-        @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; }
-            .articles-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-            nav a { padding: 10px 12px; font-size: 12px; }
-            .featured-img { height: 240px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Kultura i sztuka współczesna</title>
+<style>
+    body {
+        font-family: 'Georgia', serif;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px;
+        background-color: #f4f1ea;
+        color: #2c2c2c;
+        line-height: 1.7;
+    }
+    h1 {
+        color: #8b0000;
+        text-align: center;
+        border-bottom: 3px solid #8b0000;
+        padding-bottom: 15px;
+        font-size: 2.4em;
+    }
+    h2 {
+        color: #4a4a4a;
+        margin-top: 35px;
+        border-left: 5px solid #8b0000;
+        padding-left: 15px;
+        font-size: 1.6em;
+    }
+    p {
+        text-align: justify;
+        margin-bottom: 15px;
+    }
+    .intro {
+        font-style: italic;
+        background-color: #fff;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    footer {
+        margin-top: 40px;
+        text-align: center;
+        font-size: 0.9em;
+        color: #777;
+        border-top: 1px solid #ccc;
+        padding-top: 15px;
+    }
+</style>
 </head>
 <body>
 
-<div class="topbar">
-    <div class="topbar-inner">
-        <span id="topbar-date">Poniedziałek, 23 czerwca 2025</span>
-        <span>
-            <a href="#">Kontakt</a> &nbsp;|&nbsp;
-            <a href="#">Newsletter</a> &nbsp;|&nbsp;
-            <a href="#">Reklama</a>
-        </span>
-    </div>
-</div>
+<h1>Kultura i sztuka współczesna</h1>
 
-<header>
-    <div class="header-inner">
-        <div class="logo">
-            <a href="/">
-                <div class="logo-name">Zawiercie<span></span></div>
-                <div class="logo-tagline">Lokalny serwis informacyjny &bull; Zawiercie</div>
-            </a>
-        </div>
-        <div class="header-date" id="header-date">
-            Twój lokalny portal informacyjny
-        </div>
-    </div>
-</header>
+<p class="intro">Kultura i sztuka współczesna to zjawiska wielowymiarowe, dynamiczne i nieustannie ewoluujące. Odzwierciedlają one przemiany społeczne, technologiczne oraz filozoficzne, jakie zachodzą w świecie od połowy XX wieku aż po dzień dzisiejszy. W przeciwieństwie do dawnych epok, w których dominowały jasno określone style i kanony estetyczne, współczesność charakteryzuje się pluralizmem, eklektyzmem oraz swobodą wypowiedzi artystycznej.</p>
+<p><a href="https://dladomuiogroduporadnik.pl">dladomuiogroduporadnik.pl</a></p>
 
-<nav>
-    <div class="nav-inner">
-        <a href="#" class="active">Aktualności</a>
-        <a href="#">Miasto</a>
-        <a href="#">Sport</a>
-        <a href="#">Kultura</a>
-        <a href="#">Gospodarka</a>
-        <a href="#">Społeczeństwo</a>
-        <a href="#">Kontakt</a>
-    </div>
-</nav>
+<h2>Charakterystyka sztuki współczesnej</h2>
+<p><a href="https://radoscrodzicielstwa.pl">radoscrodzicielstwa.pl</a></p>
+<p>Sztuka współczesna, określana również mianem sztuki najnowszej, obejmuje twórczość powstałą po drugiej wojnie światowej, a szczególnie od lat sześćdziesiątych XX wieku. Jej cechą wyróżniającą jest odejście od tradycyjnych form i technik na rzecz eksperymentu, konceptualizacji oraz zaangażowania społecznego. Artyści współcześni nie ograniczają się już do malarstwa, rzeźby czy grafiki, lecz sięgają po instalacje, performance, wideo art, sztukę cyfrową, a nawet biologię i technologię jako medium wypowiedzi.</p>
+<p><a href="https://gazetapoznan.pl">gazetapoznan.pl</a></p>
+<p>W sztuce tej niezwykle istotną rolę odgrywa idea. To właśnie koncepcja, przesłanie i kontekst decydują często o wartości dzieła, a nie jego walory estetyczne czy techniczne. Przykładem może być twórczość Marcela Duchampa, który już w 1917 roku swoim słynnym pisuarem zatytułowanym „Fontanna” zapoczątkował nurt sztuki konceptualnej. Współcześni kontynuatorzy tej myśli, tacy jak Damien Hirst, Ai Weiwei czy Marina Abramović, poszerzają granice tego, co można nazwać sztuką, prowokując widza do refleksji nad rzeczywistością.</p>
+<p><a href="https://glogow.warszawainfo.workers.dev">glogow.warszawainfo.workers.dev</a></p>
 
-<div class="breaking">
-    <div class="breaking-inner">
-        <span class="breaking-label">Pilne</span>
-        <span class="breaking-text">Burmistrz Zawiercie ogłasza nowe inwestycje w infrastrukturę miejską &nbsp;•&nbsp; Wyniki wyborów do Rady Miejskiej &nbsp;•&nbsp; Nowy rok szkolny – zmiany w organizacji ruchu przy szkołach</span>
-    </div>
-</div>
+<h2>Najważniejsze kierunki i nurty</h2>
+<p><a href="https://expresswarszawski.pl">expresswarszawski.pl</a></p>
+<p>W XX i XXI wieku pojawiło się mnóstwo różnorodnych kierunków artystycznych, które kształtowały oblicze kultury współczesnej. Pop art, narodzony w latach pięćdziesiątych w Wielkiej Brytanii i rozwinięty w Stanach Zjednoczonych przez Andy'ego Warhola i Roya Lichtensteina, wprowadził do sztuki elementy kultury masowej – reklamy, komiksy, opakowania produktów. Był to swoisty manifest demokratyzacji sztuki, która przestała być zarezerwowana wyłącznie dla elit.</p>
+<p>Minimalizm, sztuka ziemi (land art), hiperrealizm, sztuka konceptualna, nowa figuracja, transawangarda czy street art – to tylko niektóre z licznych zjawisk, które ukształtowały współczesną panoramę artystyczną. Szczególnie interesującym fenomenem jest sztuka uliczna, która z marginalnej działalności subkulturowej przekształciła się w pełnoprawny nurt akceptowany przez muzea i galerie. Twórczość anonimowego artysty znanego jako Banksy stanowi doskonały przykład tego, jak sztuka wychodząca z ulic może wywierać ogromny wpływ na debatę publiczną i osiągać zawrotne ceny na aukcjach.</p>
+<p>W ostatnich latach obserwujemy również dynamiczny rozwój sztuki cyfrowej, sztuki nowych mediów oraz twórczości opartej na sztucznej inteligencji. Powstanie technologii NFT (tokenów niewymienialnych) zrewolucjonizowało rynek sztuki, umożliwiając cyfrowym artystom sprzedaż swoich dzieł na dotąd niespotykaną skalę.</p>
 
-<div class="container">
-    <!-- MAIN CONTENT -->
-    <main>
-        <div class="section-heading">Najważniejsze</div>
+<h2>Kultura współczesna a globalizacja</h2>
+<p>Współczesna kultura jest nierozerwalnie związana ze zjawiskiem globalizacji. Internet, media społecznościowe oraz łatwość podróżowania sprawiły, że idee, style i trendy przenikają się na niespotykaną wcześniej skalę. Twórca z Tokio może inspirować artystę z Warszawy, a projekt zrealizowany w Nowym Jorku może w ciągu kilku godzin obiec cały świat. Ta interkulturowość prowadzi z jednej strony do wzajemnego wzbogacania się różnych tradycji, z drugiej zaś budzi obawy o zachowanie tożsamości lokalnych kultur.</p>
+<p><a href="https://nowoczesnydomiwnetrze.pl">nowoczesnydomiwnetrze.pl</a></p>
+<p>Kultura popularna, kino, muzyka, moda i design stają się dziś polem intensywnych wymian międzykulturowych. Sukces koreańskiej fali (hallyu), obejmującej muzykę K-pop, filmy oraz seriale, pokazuje, że centrum kulturowe świata przestało być zdominowane wyłącznie przez kraje Zachodu. Podobnie zjawiska takie jak japońska manga i anime, latynoamerykańska literatura magicznego realizmu czy afrykański afrofuturyzm zyskują coraz większe uznanie na świecie.</p>
+<p>Warto również zauważyć, że globalizacja kultury nie oznacza wyłącznie ujednolicenia. Przeciwnie – wiele lokalnych tradycji przeżywa dziś renesans, a artyści świadomie sięgają do swoich korzeni, aby wypowiedzieć się w sposób oryginalny i autentyczny. Sztuka współczesna często pełni funkcję krytyczną, komentując zjawiska takie jak konsumpcjonizm, kryzys klimatyczny, nierówności społeczne czy problemy tożsamościowe.</p>
 
-        <article class="featured">
-            <div class="featured-img img-blue">
-                <div class="featured-img-label">Wyróżnione</div>
-                <div class="featured-img-overlay"></div>
-            </div>
-            <div class="featured-body">
-                <div class="featured-category">Miasto &bull; Aktualności</div>
-                <h1 class="featured-title"><a href="#">Wielka modernizacja centrum Zawiercie – znamy szczegóły nowego projektu rewitalizacji</a></h1>
-                <p class="featured-excerpt">Władze miasta przedstawiły ambitny plan przebudowy ścisłego centrum. Projekt obejmuje remont chodników, nowe nasadzenia zieleni, modernizację oświetlenia oraz budowę stref rekreacyjnych. Prace mają ruszyć wiosną przyszłego roku i potrwać do końca 2026.</p>
-                <div class="featured-meta">
-                    <span>23 czerwca 2025</span>
-                    <span>Redakcja Zawiercie</span>
-                    <span>5 min czytania</span>
-                </div>
-            </div>
-        </article>
+<h2>Rola instytucji kulturalnych i odbiorcy</h2>
+<p>Niebagatelną rolę w kształtowaniu współczesnej sceny artystycznej odgrywają instytucje kultury – muzea, galerie, teatry, filharmonie oraz centra sztuki. W Polsce znaczącymi ośrodkami są Muzeum Sztuki Nowoczesnej w Warszawie, Centrum Sztuki Współczesnej Zamek Ujazdowski, Muzeum Sztuki w Łodzi czy Międzynarodowe Centrum Kultury w Krakowie. Organizowane przez nie wystawy, festiwale i biennale pozwalają szerokiej publiczności obcować z najnowszą twórczością i śledzić aktualne tendencje.</p>
+<p>Zmienia się również rola odbiorcy sztuki. Współczesna publiczność nie jest już tylko biernym obserwatorem – często staje się współtwórcą doświadczenia artystycznego. Instalacje interaktywne, performance z udziałem widzów, sztuka partycypacyjna oraz projekty społecznościowe zacierają granicę między artystą a odbiorcą. Ta demokratyzacja procesu twórczego wpisuje się w szersze zjawisko kulturowe, w którym każdy może być zarówno konsumentem, jak i producentem treści kulturowych, co doskonale ilustruje rozwój platform takich jak YouTube, Instagram czy TikTok.</p>
+<p><a href="https://krakowinfo24.github.io/kalisz.github.io/">krakowinfo24.github.io/kalisz.github.io/</a></p>
 
-        <div class="section-heading">Wiadomości lokalne</div>
-
-        <div class="articles-grid">
-            <article class="article-card">
-                <div class="article-card-img">
-                    <div class="article-card-img-bg img-green" style="height:160px;"></div>
-                </div>
-                <div class="article-card-body">
-                    <div class="article-card-category">Sport</div>
-                    <h2 class="article-card-title"><a href="#">Lokalna drużyna awansuje do wyższej ligi – mieszkańcy świętują sukces</a></h2>
-                    <div class="article-card-meta">22 czerwca 2025 &bull; Sport</div>
-                </div>
-            </article>
-
-            <article class="article-card">
-                <div class="article-card-img">
-                    <div class="article-card-img-bg img-purple" style="height:160px;"></div>
-                </div>
-                <div class="article-card-body">
-                    <div class="article-card-category">Kultura</div>
-                    <h2 class="article-card-title"><a href="#">Festiwal Kulturalny Zawiercie 2025 – program i bilety już dostępne</a></h2>
-                    <div class="article-card-meta">21 czerwca 2025 &bull; Kultura</div>
-                </div>
-            </article>
-
-            <article class="article-card">
-                <div class="article-card-img">
-                    <div class="article-card-img-bg img-orange" style="height:160px;"></div>
-                </div>
-                <div class="article-card-body">
-                    <div class="article-card-category">Gospodarka</div>
-                    <h2 class="article-card-title"><a href="#">Nowe miejsca pracy w Zawiercie – duży inwestor wchodzi na rynek lokalny</a></h2>
-                    <div class="article-card-meta">20 czerwca 2025 &bull; Gospodarka</div>
-                </div>
-            </article>
-
-            <article class="article-card">
-                <div class="article-card-img">
-                    <div class="article-card-img-bg img-teal" style="height:160px;"></div>
-                </div>
-                <div class="article-card-body">
-                    <div class="article-card-category">Społeczeństwo</div>
-                    <h2 class="article-card-title"><a href="#">Nowe ścieżki rowerowe w Zawiercie – kiedy otwarcie i gdzie przebiegają?</a></h2>
-                    <div class="article-card-meta">19 czerwca 2025 &bull; Społeczeństwo</div>
-                </div>
-            </article>
-        </div>
-
-        <div class="section-heading">Więcej wiadomości</div>
-
-        <div class="more-articles">
-            <div class="more-article-item">
-                <div class="more-article-num">1</div>
-                <div>
-                    <div class="more-article-title"><a href="#">Przebudowa ul. Głównej w Zawiercie – utrudnienia w ruchu przez kolejne tygodnie</a></div>
-                    <div class="more-article-meta">23 czerwca 2025 &bull; Miasto</div>
-                </div>
-            </div>
-            <div class="more-article-item">
-                <div class="more-article-num">2</div>
-                <div>
-                    <div class="more-article-title"><a href="#">Szkoły w Zawiercie podsumowują rok szkolny 2024/2025 – wyniki i statystyki</a></div>
-                    <div class="more-article-meta">22 czerwca 2025 &bull; Edukacja</div>
-                </div>
-            </div>
-            <div class="more-article-item">
-                <div class="more-article-num">3</div>
-                <div>
-                    <div class="more-article-title"><a href="#">Jarmark Letni na Rynku – tłumy mieszkańców na corocznej imprezie</a></div>
-                    <div class="more-article-meta">21 czerwca 2025 &bull; Kultura</div>
-                </div>
-            </div>
-            <div class="more-article-item">
-                <div class="more-article-num">4</div>
-                <div>
-                    <div class="more-article-title"><a href="#">Zmiany w rozkładzie jazdy autobusów miejskich od 1 lipca 2025</a></div>
-                    <div class="more-article-meta">20 czerwca 2025 &bull; Komunikacja</div>
-                </div>
-            </div>
-            <div class="more-article-item">
-                <div class="more-article-num">5</div>
-                <div>
-                    <div class="more-article-title"><a href="#">Nowe oblicze Parku Miejskiego – zakończono remont i otwarcie dla zwiedzających</a></div>
-                    <div class="more-article-meta">18 czerwca 2025 &bull; Miasto</div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="sidebar-widget">
-            <div class="sidebar-widget-title">Popularne dziś</div>
-            <div class="sidebar-news-item">
-                <div class="sidebar-news-title"><a href="#">Wyniki matur 2025 – jak wypadli uczniowie z Zawiercie?</a></div>
-                <div class="sidebar-news-meta">23 czerwca 2025</div>
-            </div>
-            <div class="sidebar-news-item">
-                <div class="sidebar-news-title"><a href="#">Targi pracy w Zawiercie – setki ofert dla bezrobotnych</a></div>
-                <div class="sidebar-news-meta">22 czerwca 2025</div>
-            </div>
-            <div class="sidebar-news-item">
-                <div class="sidebar-news-title"><a href="#">Nowe połączenie kolejowe z Zawiercie do Warszawy</a></div>
-                <div class="sidebar-news-meta">21 czerwca 2025</div>
-            </div>
-            <div class="sidebar-news-item">
-                <div class="sidebar-news-title"><a href="#">Pożar w centrum – straż pożarna szybko opanowała ogień</a></div>
-                <div class="sidebar-news-meta">20 czerwca 2025</div>
-            </div>
-        </div>
-
-        <div class="sidebar-widget weather-widget">
-            <div class="sidebar-widget-title">Pogoda w Zawiercie</div>
-            <div class="weather-icon">⛅</div>
-            <div class="weather-city">Zawiercie</div>
-            <div class="weather-temp">21°C</div>
-            <div class="weather-desc">Częściowe zachmurzenie &bull; Poniedziałek</div>
-        </div>
-
-        <div class="sidebar-widget">
-            <div class="sidebar-widget-title">O nas</div>
-            <div class="sidebar-img">Zawiercie</div>
-            <p class="about-text">Zawiercie to niezależny lokalny serwis informacyjny poświęcony wiadomościom z Zawiercie i regionu. Dostarczamy rzetelne informacje dla mieszkańców od 2020 roku.</p>
-        </div>
-
-        <div class="sidebar-widget">
-            <div class="sidebar-widget-title">Kontakt</div>
-            <div style="font-size:13px; color: var(--text-muted); line-height:2;">
-                <div>📧 redakcja@zawiercie.github.io</div>
-                <div>📞 +48 34 XXX XX XX</div>
-                <div>📍 Zawiercie, ul. Redakcyjna 1</div>
-            </div>
-        </div>
-    </aside>
-</div>
+<h2>Wyzwania i przyszłość</h2>
+<p><a href="https://mamaipapablog.pl">mamaipapablog.pl</a></p>
+<p>Kultura i sztuka współczesna stają przed wieloma wyzwaniami. Komercjalizacja rynku sztuki, spekulacyjny charakter transakcji, problemy z autentycznością dzieł cyfrowych, a także pytania etyczne związane z wykorzystaniem sztucznej inteligencji w procesie twórczym – to tylko niektóre z tematów, które będą kształtować dyskusję w najbliższych latach. Jednocześnie sztuka pozostaje niezastąpionym narzędziem refleksji nad kondycją człowieka, jego relacjami ze światem i drugim człowiekiem. Bez względu na to, jakie formy przybierze w przyszłości, jej rola jako świadka i komentatora rzeczywistości pozostanie niezmiennie doniosła.</p>
 
 <footer>
-    <div class="footer-inner">
-        <div class="footer-grid">
-            <div>
-                <div class="footer-logo">Zawiercie<span></span></div>
-                <p class="footer-desc">Lokalny serwis informacyjny Zawiercie. Najnowsze wiadomości, aktualności lokalne, sport, kultura i gospodarka. Bądź na bieżąco z tym, co dzieje się w Twoim mieście.</p>
-            </div>
-            <div>
-                <div class="footer-col-title">Działy</div>
-                <ul class="footer-links">
-                    <li><a href="#">Aktualności</a></li>
-                    <li><a href="#">Miasto</a></li>
-                    <li><a href="#">Sport</a></li>
-                    <li><a href="#">Kultura</a></li>
-                    <li><a href="#">Gospodarka</a></li>
-                </ul>
-            </div>
-            <div>
-                <div class="footer-col-title">Informacje</div>
-                <ul class="footer-links">
-                    <li><a href="#">O redakcji</a></li>
-                    <li><a href="#">Kontakt</a></li>
-                    <li><a href="#">Reklama</a></li>
-                    <li><a href="#">Polityka prywatności</a></li>
-                    <li><a href="#">Regulamin</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            &copy; <span id="footer-year">2025</span> Zawiercie. Wszelkie prawa zastrzeżone.
-        </div>
-    </div>
+    Artykuł popularnonaukowy o kulturze i sztuce współczesnej
 </footer>
-
-<script>
-    const now = new Date();
-    const days = ['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'];
-    const months = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
-    document.getElementById('topbar-date').textContent =
-        days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
-    document.getElementById('footer-year').textContent = now.getFullYear();
-</script>
 
 </body>
 </html>
